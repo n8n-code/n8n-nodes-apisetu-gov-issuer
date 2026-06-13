@@ -2,32 +2,32 @@ import { NodeConnectionTypes, type INodeType, type INodeTypeDescription } from '
 import { apIsDescription } from './resources/ap-is';
 
 export class ApisetuGovIssuer implements INodeType {
-	description: INodeTypeDescription = {
-		displayName: 'Apisetu Gov Issuer',
-		name: 'N8nDevApisetuGovIssuer',
-		icon: { light: 'file:./apisetu-gov-issuer.svg', dark: 'file:./apisetu-gov-issuer.dark.svg' },
-		group: ['input'],
-		version: 1,
-		subtitle: '={{\$parameter["operation"] + ": " + \$parameter["resource"]}}',
-		description: 'Digital Locker Pull APIs specification for document search integration.',
-		defaults: { name: 'Apisetu Gov Issuer' },
-		usableAsTool: true,
-		inputs: [NodeConnectionTypes.Main],
-		outputs: [NodeConnectionTypes.Main],
-		credentials: [
-			{
-				name: 'N8nDevApisetuGovIssuerApi',
-				required: true,
-			},
-		],
-		requestDefaults: {
-			baseURL: '={{\$credentials.url}}',
-			headers: {
-				Accept: 'application/json',
-				'Content-Type': 'application/json',
-			},
-		},
-		properties: [
+        description: INodeTypeDescription = {
+                displayName: 'Apisetu Gov Issuer',
+                name: 'N8nDevApisetuGovIssuer',
+                icon: { light: 'file:./apisetu-gov-issuer.svg', dark: 'file:./apisetu-gov-issuer.dark.svg' },
+                group: ['input'],
+                version: 1,
+                subtitle: '={{\$parameter["operation"] + ": " + \$parameter["resource"]}}',
+                description: 'Digital Locker Pull APIs specification for document search integration.',
+                defaults: { name: 'Apisetu Gov Issuer' },
+                usableAsTool: true,
+                inputs: [NodeConnectionTypes.Main],
+                outputs: [NodeConnectionTypes.Main],
+                credentials: [
+                        {
+                                name: 'N8nDevApisetuGovIssuerApi',
+                                required: true,
+                        },
+                ],
+                requestDefaults: {
+                        baseURL: '={{\$credentials.url}}',
+                        headers: {
+                                Accept: 'application/json',
+                                'Content-Type': 'application/json',
+                        },
+                },
+                properties: [
 		{
 			"displayName": "Resource",
 			"name": "resource",
@@ -43,6 +43,6 @@ export class ApisetuGovIssuer implements INodeType {
 			"default": ""
 		},
 		...apIsDescription
-		],
-	};
+                ],
+        };
 }
